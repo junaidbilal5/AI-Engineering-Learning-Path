@@ -46,6 +46,34 @@ Each module builds on the previous one and follows production-quality Python pra
 - Clean Architecture
 
 ## Run
-
-```bash
 python app.py
+
+
+app.py
+│
+│
+├── User Interface
+│
+config.py
+│
+├── Configuration
+│
+logger.py
+│
+├── Logging
+│
+prompts.py
+│
+├── Prompt Templates
+│
+utils.py
+│
+├── Helper Functions
+│
+llm.py
+│
+└── AI Communication
+
+
+This is called the Single Responsibility Principle (SRP). Each file has one clear purpose, making the project easier to maintain and test.
+
