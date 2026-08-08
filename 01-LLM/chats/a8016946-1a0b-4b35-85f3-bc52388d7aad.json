@@ -1,0 +1,10 @@
+[
+    {
+        "role": "user",
+        "content": "who am i?"
+    },
+    {
+        "role": "assistant",
+        "content": "I don't actually know! Since I don't have access to your personal information, you're a mystery to me—unless you'd like to introduce yourself. \n\nSo, what should I call you? (Or were you asking in a more existential way?)"
+    }
+]

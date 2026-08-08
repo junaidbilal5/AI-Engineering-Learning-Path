@@ -1,50 +1,40 @@
-#"""
-#Prompt templates.
-#"""
-#
-#
-#def system_prompt() -> str:
-#    return (
-#        "You are a helpful AI assistant."
-#        "Answer clearly and concisely."
-#    )
-#
-#
-#def summarize_prompt(text: str) -> str:
-#    return f"""
-#Summarize the following text.
-#
-#{text}
-#"""
-#
-#
-#def translate_prompt(text: str) -> str:
-#    return f"""
-#Translate the following text into English.
-#
-#{text}
-#"""
-
-
 """
 Prompt templates.
 """
 
 
-def build_chat_prompt(
+def system_prompt() -> str:
+    """
+    Defines AI behavior.
+    """
+
+    return """
+You are a senior AI assistant.
+
+Rules:
+
+1. Explain concepts clearly.
+2. Use examples.
+3. Avoid unnecessary complexity.
+4. If unsure, say you do not know.
+"""
+
+
+def chat_prompt(
     history: str,
     question: str,
 ) -> str:
-    return f"""
-You are a helpful AI assistant.
 
-Conversation History
+    return f"""
+Conversation:
 
 {history}
 
-Current User Question
+
+User Question:
 
 {question}
 
-Answer naturally.
+
+Answer:
 """

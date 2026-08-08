@@ -1,8 +1,10 @@
 from chat import ChatSession
 
-from prompts import build_chat_prompt
+from prompts import chat_prompt
 
 from llm import GeminiClient
+
+from schemas import LLMConfig
 
 from utils import (
     banner,
@@ -11,7 +13,11 @@ from utils import (
     create_session_id,
 )
 
-from storage import save_chat
+from storage import (
+    save_chat,
+    load_chat,
+    list_sessions,
+)
 
 
 def main() -> None:
@@ -23,11 +29,84 @@ def main() -> None:
         style="dim",
     )
 
-    session_id = create_session_id()
+    # Show existing sessions
+    sessions = list_sessions()
 
-    client = GeminiClient()
+    if sessions:
 
-    chat = ChatSession()
+        console.print(
+            "\nSaved conversations:",
+            style="bold yellow",
+        )
+
+        for index, session in enumerate(
+            sessions,
+            start=1,
+        ):
+            console.print(
+                f"{index}. {session}"
+            )
+
+        choice = console.input(
+            "\nEnter session number "
+            "or press Enter for new: "
+        )
+
+        if choice.isdigit():
+
+            index = int(choice) - 1
+
+            if 0 <= index < len(sessions):
+
+                session_id = sessions[index]
+
+                history = load_chat(
+                    session_id
+                )
+
+                chat = ChatSession.from_dict(
+                    history
+                )
+
+                console.print(
+                    "Previous conversation loaded.",
+                    style="green",
+                )
+
+            else:
+
+                console.print(
+                    "Invalid session. "
+                    "Starting a new conversation.",
+                    style="yellow",
+                )
+
+                session_id = create_session_id()
+
+                chat = ChatSession()
+
+        else:
+
+            session_id = create_session_id()
+
+            chat = ChatSession()
+
+    else:
+
+        session_id = create_session_id()
+
+        chat = ChatSession()
+
+
+    # LLM configuration
+    config = LLMConfig(
+        temperature=0.7,
+        max_tokens=1000,
+        top_p=0.95,
+    )
+
+    client = GeminiClient(config)
+
 
     while True:
 
@@ -35,7 +114,9 @@ def main() -> None:
             "\n[bold white]You:[/bold white] "
         )
 
+
         if question.lower() == "exit":
+
             break
 
 
@@ -56,6 +137,11 @@ def main() -> None:
 
             chat.clear()
 
+            save_chat(
+                session_id,
+                chat.to_dict(),
+            )
+
             console.print(
                 "Conversation cleared.",
                 style="yellow",
@@ -66,7 +152,7 @@ def main() -> None:
 
         history = chat.format_history()
 
-        prompt = build_chat_prompt(
+        prompt = chat_prompt(
             history,
             question,
         )
@@ -97,15 +183,20 @@ def main() -> None:
         )
 
 
-        chat.add_user_message(question)
+        chat.add_user_message(
+            question
+        )
 
-        chat.add_assistant_message(answer)
+        chat.add_assistant_message(
+            answer
+        )
 
 
         save_chat(
             session_id,
             chat.to_dict(),
         )
+
 
         console.print(
             "Conversation saved.",
