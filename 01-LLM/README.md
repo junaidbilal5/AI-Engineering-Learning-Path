@@ -77,3 +77,92 @@ llm.py
 
 This is called the Single Responsibility Principle (SRP). Each file has one clear purpose, making the project easier to maintain and test.
 
+
+
+01-LLM/
+│
+├── src/
+│   ├── __init__.py
+│   ├── app.py
+│   ├── config.py
+│   ├── llm.py
+│   ├── logger.py
+│   ├── prompts.py
+│   ├── chat.py
+│   ├── utils.py
+│   └── storage.py
+│
+├── chats/
+│
+├── .env
+├── .env.example
+├── requirements.txt
+└── README.md
+
+
+What we'll build
+
+Instead of:
+
+Start App
+
+↓
+
+Chat
+
+↓
+
+Exit
+
+↓
+
+Everything Lost
+
+We'll build:
+
+Start App
+
+↓
+
+Load Chat
+
+↓
+
+Continue Chat
+
+↓
+
+Save Chat
+
+↓
+
+Exit
+
+↓
+
+Open Again
+
+↓
+
+Continue Where You Left Off
+
+
+
+-------------
+They create a clean boundary:
+
+             ChatSession
+                  │
+        ┌─────────┴─────────┐
+        │                   │
+    to_dict()          from_dict()
+        │                   │
+        ▼                   ▲
+   dictionaries        dictionaries
+        │                   ▲
+        ▼                   │
+      JSON  ───────────── JSON
+
+So don't put JSON code inside ChatSession yet.
+
+-----------------------

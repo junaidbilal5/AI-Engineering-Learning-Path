@@ -42,23 +42,70 @@ class ChatSession:
         conversation = []
 
         for message in self.history:
-
             conversation.append(
                 f"{message.role.upper()}: {message.content}"
             )
 
         return "\n".join(conversation)
 
+    def print_history(self) -> None:
+        """
+        Print conversation history.
+        """
 
-
-
-    def print_history(self):
         print()
         print("-" * 50)
+
         for message in self.history:
             print(
-                f"{message.role}: {message.content}")
+                f"{message.role}: {message.content}"
+            )
+
         print("-" * 50)
 
+    def to_dict(self) -> list[dict]:
+        """
+        Convert chat history into dictionaries.
+        """
 
-    
+        return [
+            {
+                "role": message.role,
+                "content": message.content,
+            }
+            for message in self.history
+        ]
+
+    @classmethod
+    def from_dict(
+        cls,
+        data: list[dict],
+    ):
+        """
+        Create a ChatSession from dictionaries.
+        """
+
+        chat = cls()
+
+        for item in data:
+            chat.history.append(
+                Message(
+                    role=item["role"],
+                    content=item["content"],
+                )
+            )
+
+        return chat
+
+#They create a clean boundary:
+#             ChatSession
+#                  │
+#        ┌─────────┴─────────┐
+#        │                   │
+#    to_dict()          from_dict()
+#        │                   │
+#        ▼                   ▲
+#   dictionaries        dictionaries
+#        │                   ▲
+#        ▼                   │
+#      JSON  ───────────── JSON

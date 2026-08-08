@@ -1,55 +1,29 @@
-#"""
-#Application entry point.
-#"""
-#
-#from llm import GeminiClient
-#
-#from utils import banner
-#
-#from logger import get_logger
-#
-#logger = get_logger(__name__)
-#
-#
-#def main():
-#
-#    banner()
-#
-#    client = GeminiClient()
-#
-#    while True:
-#
-#        question = input("\nYou: ")
-#
-#        if question.lower() == "exit":
-#
-#            print("\nGoodbye!\n")
-#
-#            break
-#
-#        answer = client.ask(question)
-#
-#        print(f"\nGemini:\n{answer}")
-#
-#
-#if __name__ == "__main__":
-#
-#    logger.info("Application started.")
-#
-#    main()
-
 from chat import ChatSession
 
 from prompts import build_chat_prompt
 
 from llm import GeminiClient
 
-from utils import banner
+from utils import (
+    banner,
+    console,
+    current_time,
+    create_session_id,
+)
+
+from storage import save_chat
 
 
-def main():
+def main() -> None:
 
     banner()
+
+    console.print(
+        f"Current Time: {current_time()}",
+        style="dim",
+    )
+
+    session_id = create_session_id()
 
     client = GeminiClient()
 
@@ -57,7 +31,9 @@ def main():
 
     while True:
 
-        question = input("\nYou: ")
+        question = console.input(
+            "\n[bold white]You:[/bold white] "
+        )
 
         if question.lower() == "exit":
             break
@@ -67,6 +43,12 @@ def main():
 
             chat.print_history()
 
+            console.print(
+                f"Current Time in History: "
+                f"{current_time()}",
+                style="dim",
+            )
+
             continue
 
 
@@ -74,7 +56,10 @@ def main():
 
             chat.clear()
 
-            print("Conversation cleared.")
+            console.print(
+                "Conversation cleared.",
+                style="yellow",
+            )
 
             continue
 
@@ -86,15 +71,46 @@ def main():
             question,
         )
 
-        answer = client.ask(prompt)
 
-        print("\nAssistant:\n")
+        try:
 
-        print(answer)
+            answer = client.ask(prompt)
+
+        except Exception as error:
+
+            console.print(
+                str(error),
+                style="bold red",
+            )
+
+            continue
+
+
+        console.print(
+            "\nAssistant:\n",
+            style="bold cyan",
+        )
+
+        console.print(
+            answer,
+            style="cyan",
+        )
+
 
         chat.add_user_message(question)
 
         chat.add_assistant_message(answer)
+
+
+        save_chat(
+            session_id,
+            chat.to_dict(),
+        )
+
+        console.print(
+            "Conversation saved.",
+            style="green",
+        )
 
 
 if __name__ == "__main__":
