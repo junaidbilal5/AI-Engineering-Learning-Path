@@ -179,3 +179,36 @@ Implemented:
 - Max tokens
 - LLM configuration management
 - Token usage monitoring
+
+LLM Application
+
+├── Environment management
+├── Logging
+├── Chat memory
+├── Persistent storage
+├── Prompt engineering
+├── Generation control
+├── Token monitoring
+└── Clean architecture
+
+
+User
+ |
+ v
+LLM
+ |
+ v
+Decide Tool Needed
+ |
+ v
+Calculator Function
+ |
+ v
+Result
+ |
+ v
+LLM
+ |
+ v
+Final Answer
+
