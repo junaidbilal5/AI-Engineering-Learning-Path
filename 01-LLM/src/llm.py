@@ -2,11 +2,13 @@
 Gemini LLM client.
 """
 
+import json
+
 from google import genai
 from google.genai import types
 
 from config import GEMINI_API_KEY
-from schemas import LLMConfig
+from schemas import LLMConfig, Person
 from logger import get_logger
 
 
@@ -82,3 +84,31 @@ Output tokens:
             )
 
             raise
+
+
+    def extract_person(
+        self,
+        prompt: str,
+    ) -> Person:
+        """
+        Extract structured person information
+        from Gemini's response.
+        """
+
+        response = self.client.models.generate_content(
+
+            model=self.config.model,
+
+            contents=prompt,
+
+        )
+
+        data = json.loads(
+            response.text
+        )
+
+        person = Person(
+            **data
+        )
+
+        return person
