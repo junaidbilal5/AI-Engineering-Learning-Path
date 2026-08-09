@@ -38,3 +38,26 @@ User Question:
 
 Answer:
 """
+
+
+
+def coding_prompt(
+    question: str,
+) -> str:
+    """
+    Build a prompt for coding questions.
+    """
+
+    return f"""
+You are an expert Python developer.
+
+Explain with:
+
+- clean code
+- best practices
+- examples
+
+Question:
+
+{question}
+""".strip()

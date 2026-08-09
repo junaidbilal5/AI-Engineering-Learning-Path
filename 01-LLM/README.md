@@ -166,3 +166,16 @@ They create a clean boundary:
 So don't put JSON code inside ChatSession yet.
 
 -----------------------
+
+## Lesson 5
+
+Implemented:
+
+- System prompts
+- User prompts
+- Prompt templates
+- Temperature control
+- Top-P sampling
+- Max tokens
+- LLM configuration management
+- Token usage monitoring

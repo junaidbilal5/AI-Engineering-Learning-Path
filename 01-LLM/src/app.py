@@ -1,6 +1,9 @@
 from chat import ChatSession
 
-from prompts import chat_prompt
+from prompts import (
+    chat_prompt,
+    coding_prompt,
+)
 
 from llm import GeminiClient
 
@@ -29,7 +32,6 @@ def main() -> None:
         style="dim",
     )
 
-    # Show existing sessions
     sessions = list_sessions()
 
     if sessions:
@@ -99,6 +101,7 @@ def main() -> None:
 
 
     # LLM configuration
+
     config = LLMConfig(
         temperature=0.7,
         max_tokens=1000,
@@ -150,12 +153,24 @@ def main() -> None:
             continue
 
 
-        history = chat.format_history()
+        # Prompt routing
 
-        prompt = chat_prompt(
-            history,
-            question,
-        )
+        if question.lower().startswith("/code"):
+
+            coding_question = question[5:].strip()
+
+            prompt = coding_prompt(
+                coding_question
+            )
+
+        else:
+
+            history = chat.format_history()
+
+            prompt = chat_prompt(
+                history,
+                question,
+            )
 
 
         try:
