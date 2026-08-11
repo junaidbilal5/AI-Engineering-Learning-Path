@@ -61,3 +61,35 @@ Question:
 
 {question}
 """.strip()
+
+
+def tool_prompt(
+    question:str
+):
+
+    return f"""
+
+You are an AI assistant.
+
+You have access to tools.
+
+Available tools:
+
+calculator
+
+If you need a tool,
+return ONLY JSON.
+
+Format:
+
+{{
+"tool":"",
+"argument":""
+}}
+
+
+Question:
+
+{question}
+
+"""
